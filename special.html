@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Special Page</title>
+    <link rel="stylesheet" href="style.css">
+
+    
+</head>
+<body class="special-page">
+    <h1 id="wish-text" style="margin-bottom:20px;">🎉 Loading... 💖</h1>
+
+    <p>Add your pictures or text here.</p>
+  
+
+<!-- LEFT SIDE 4 vertical + 3 horizontal (chessboard pattern) -->
+<div class="float-grid left-grid">
+  <img src="./download/download19.jpg" class="vimg">
+  <img src="./download/download20.jpg" class="himg">
+  <img src="./download/download21.jpg" class="vimg">
+  <img src="./download/download22.jpg" class="himg">
+  <img src="./download/download23.jpg" class="vimg">
+  <img src="./download/download24.jpg" class="himg">
+  <img src="./download/download13.jpg" class="vimg">
+  <div></div> <!-- empty cell to keep chessboard spacing -->
+</div>
+
+<!-- RIGHT SIDE 4 vertical + 3 horizontal (chessboard pattern) -->
+<div class="float-grid right-grid">
+  <img src="./download/download12.jpg" class="vimg">
+  <img src="./download/download13.jpg" class="himg">
+  <img src="./download/download14.jpg" class="vimg">
+  <img src="./download/download15.jpg" class="himg">
+  <img src="./download/download16.jpg" class="vimg">
+  <img src="./download/download17.jpg" class="himg">
+  <img src="./download/download18.jpg" class="vimg">
+  <div></div>
+</div>
+
+
+<!--center video--> 
+    <video class="center-video" width="600" controls>
+    <source src="./download/download11.mp4" type="video/mp4">
+</video>
+
+    <div class="container" style="text-align:center;">
+        <h1 id="wish-text" style="margin-bottom:20px;">🎉 Happy Birthday! 💖</h1>
+
+        <!-- GIFT IMAGE (use your own if you want) -->
+        <img src="./download/download1.png" id="giftBox" class="gift" style="width:180px; cursor:pointer;">
+        <p style="color:white; font-size:1.2rem; margin-top:15px;">🎁 Tap the gift...</p>
+    </div>
+
+
+<script>
+  // Get name from URL (?name=riya)
+  const params = new URLSearchParams(window.location.search);
+  const user = params.get("name") || "Someone Special";
+
+  // Change the birthday text to include their name
+  document.getElementById("wish-text").innerText = `🎉 Happy Birthday ${user}! 🎀`;
+
+  // Gift box element (same id you already have in HTML)
+  const gift = document.getElementById("giftBox");
+
+  // When the gift is clicked → animate → redirect to index.html with name
+  gift.addEventListener("click", () => {
+    gift.style.transition = "0.7s";
+    gift.style.transform = "scale(0) rotate(-45deg)";
+
+    // redirect after animation
+    setTimeout(() => {
+      window.location.href = `index.html?name=${encodeURIComponent(user)}`;
+    }, 800);
+  });
+
+  // Optional: music only plays after interaction (browser rule)
+ const music = document.getElementById("bg-music");
+
+  if (music) {
+    document.addEventListener("click", () => {
+      music.play().catch(()=>{});
+    }, { once: true });
+  }
+
+  // Save time position before leaving page
+  window.addEventListener("beforeunload", () => {
+    localStorage.setItem("musicTime", music.currentTime);
+    localStorage.setItem("musicPaused", music.paused);
+  });
+
+  // Restore music time when page loads
+  window.addEventListener("load", () => {
+    const savedTime = localStorage.getItem("musicTime");
+    const paused = localStorage.getItem("musicPaused") === "true";
+
+    if (savedTime) music.currentTime = parseFloat(savedTime);
+    if (!paused) music.play().catch(()=>{});
+  });
+
+
+</script>
+
+<!-- Global Music Player -->
+
+ <div class="music-box">
+  <p style="margin-bottom: 0.5rem; color: blue; font-size: 1.3rem;">
+    🎵 Click to play your birthday song
+  </p>
+
+    <audio controls>
+  <source src="./download/bg-music.mp3.mp3" type="audio/mp4">
+</audio>
+
+
+</div>
+
+</body>
+</html>

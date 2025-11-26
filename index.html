@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>chouette</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- top banner-->
+    <div class="top-banner">
+        <div class="container">
+        <div class="small-bold-text banner-text"> PRANAM RIYA DI</div> 
+            </div>
+        </div>
+        
+        <!-- nav bar -->
+        <nav>
+            <div class="container main-nav flex">
+              <a href="#" class="birthday-logo">
+                <img src="./download/download12.jpg"  alt="birthday logo">
+                <img src="./download/download3.png" alt="extra logo">
+                <img src="./download/download15.jpg" alt="extra logo">
+                <img src="./download/download8.png" alt="extra logo">
+              </a>     
+              <div class="nav-links">
+                <ul class="flex">
+                    <li><a href="#" class="hover-link">cake</a></li>
+                    <li><a href="#" class="hover-link">family</a></li>
+                    <li><a href="#" class="hover -link">party</a></li>
+                    <li><a href="#" class="hover-link">thanks</a></li>
+                    <li><a href="#" class="hover-link">wels</a></li>
+                    <li><a href="#" class="hover-link">thnx</a></li>
+                    <li><a href="special.html" class="hover-link secondary-button">special</a></li>
+                    <li><a href="#" class="hover-link primary-button">shaadi</a></li>
+                </ul>
+            </div> 
+            <div class="small-bold-text banner-text">PRANAM RIYA DI</div>
+        </div>
+    </div>
+    <nav></nav>
+
+    <!-- header section-->
+    <header>
+        <div class="container header-section flex">
+            <div class="header-left">
+                <h1>Bonjour Madame!</h1>
+                <p>Happy Birthdayy to our GHAR KA CHIRAAG, words and money would never be enough to determine your worth and you AURA</p>
+                <a href="#" class="primary-button get-started-btn">Get Started</a>
+            </div> 
+            <div class="header-right">
+                <img src="./download/download13.jpg" alt="hero image">
+            </div>
+        </div>
+    </header>
+
+
+    <!--companies section-->
+    <section class="birthday-section">
+        <div class="container">
+            <div class="small-bold-text birthday-header">HAPPYYY BIRTHDAYY</div>
+        
+        </div>
+    </section>
+
+    <section class="features-section"></section>
+
+    <section class="big-feature-section"></section>
+    <section class="big-feature-section"></section>
+    <section class="big-feature-section"></section>
+    
+
+    <scetion class="example-section"></scetion>
+
+    <section class="cta-section"></section>
+
+    <footer></footer>
+    <div class="subfooter"></div>
+    
+
+    <script src="https://kit.fontawesome.com/3396516040.js" crossorigin="anonymous"></script>
+
+<script>
+    // Get the "name" value from the URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const name = urlParams.get("name");
+
+    // Target the h1 element
+    const nameHolder = document.getElementById("name-text");
+
+    // If name exists → show message
+    if (name) {
+        nameHolder.innerHTML = `🎉 Happy Birthday ${name}! 🎀`;
+    } else {
+        nameHolder.innerHTML = `🎉 Happy Birthday! 🎀`;
+    }
+    
+   
+  const audio = document.getElementById("bg-music");
+  audio.volume = 0.5; // softer volume
+
+  // play music when user interacts
+  document.addEventListener("click", () => {
+    audio.play().catch(() => {});
+  });
+
+   const audio = document.getElementById("bg-music");
+  audio.volume = 0.5; // softer
+
+  // unmute + play when user clicks anywhere on this page
+  document.addEventListener(
+    "click",
+    () => {
+      audio.muted = false;
+      audio.play().catch(() => {});
+    },
+    { once: true } // run only the first time
+  );
+   
+  const music = document.getElementById("globalMusic");
+
+  // Save time position before leaving page
+  window.addEventListener("beforeunload", () => {
+    localStorage.setItem("musicTime", music.currentTime);
+    localStorage.setItem("musicPaused", music.paused);
+  });
+
+  // Restore music time when page loads
+  window.addEventListener("load", () => {
+    const savedTime = localStorage.getItem("musicTime");
+    const paused = localStorage.getItem("musicPaused") === "true";
+
+    if (savedTime) music.currentTime = parseFloat(savedTime);
+    if (!paused) music.play().catch(()=>{});
+  });
+
+
+
+</script>
+
+<!-- Global Music Player -->
+
+
+ <div class="music-box">
+  <p style="margin-bottom: 0.5rem; color: blue; font-size: 1.3rem;">
+    🎵 Click to play your birthday song
+  </p>
+
+    <audio controls>
+  <source src="./download/bg-music.mp3.mp3" type="audio/mp4">
+</audio>
+
+
+</div>
+
+</body>
+</html>
